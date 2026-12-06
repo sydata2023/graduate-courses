@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDUC 833 – Module 1 · Questions and variables</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="course.css">
+</head>
+<body>
+<div class="mp">
+  <div class="mod-header">
+    <div class="course-brand">EDUC 833 &nbsp;·&nbsp;<span>Dr. Yoon's Quantitative Methods for Educational Leaders</span></div>
+    <div class="mod-header-top">
+      <div class="mod-badge">Module 1</div>
+      <div class="page-pos">Page 3 of 6</div>
+    </div>
+    <p class="mod-name">Quantitative Inquiry for School Leaders</p>
+    <h1 class="mod-title">Questions and variables</h1>
+    <p class="mod-subtitle">Key idea 2 of 3 · Every quantitative question describes, compares, or relates</p>
+  </div>
+
+  <div class="key-idea"><strong>Key idea</strong>A quantitative research question does one of three things: it <em>describes</em>, it <em>compares</em> groups, or it <em>relates</em> two things. Each one is built from variables.</div>
+
+  <div class="section-card">
+    <div class="sec-eyebrow">❓ &nbsp;Three kinds of questions</div>
+    <p class="sec-body">Here is one problem of practice, chronic absence among 9th graders, asked three ways.</p>
+    <table class="tbl">
+      <thead><tr><th>Kind</th><th>What it asks</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Describe</td><td>What does the data look like?</td><td>What percent of 9th graders missed 10% or more of school days last year?</td></tr>
+        <tr><td>Compare</td><td>Is there a difference between groups?</td><td>Do days absent differ between students with an advisory teacher and students without one?</td></tr>
+        <tr><td>Relate</td><td>Do two things go together?</td><td>Is the number of days absent related to first-semester GPA?</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-card">
+    <div class="sec-eyebrow">🔤 &nbsp;Variables</div>
+    <div class="sec-body">
+      <p>A <strong>variable</strong> is anything that takes different values for different students, teachers, or schools: days absent, grade level, GPA, school attended.</p>
+      <ul>
+        <li>The <strong>dependent variable</strong> is the outcome you care about (days absent, test score).</li>
+        <li>The <strong>independent variable</strong> is the group or factor you think is connected to it (had an advisory teacher or not).</li>
+      </ul>
+      <p>A useful check: if you can say <em>"Does ___ differ by ___?"</em> or <em>"Is ___ related to ___?"</em>, the blanks are your variables.</p>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="sec-eyebrow">✅ &nbsp;Self-check (not graded)</div>
+    <div id="sc"></div>
+  </div>
+
+  <p class="next-note">Next page: <strong>Levels of measurement</strong>. Use the <strong>Next</strong> button at the bottom of Canvas.</p>
+</div>
+<script src="check.js"></script>
+<script>
+selfCheck('sc', [
+  { q: 'What is the average number of years of experience of teachers in our district?', sub: 'What kind of question is this?',
+    opts: ['Describe', 'Compare', 'Relate'], a: 0, why: 'It summarizes one variable for one group, so it describes.' },
+  { q: 'Do reading scores differ between students who attended summer camp and students who did not?', sub: 'What kind of question is this?',
+    opts: ['Describe', 'Compare', 'Relate'], a: 1, why: 'It looks for a difference between two groups, so it compares.' },
+  { q: 'Is students\' sense of belonging related to their GPA?', sub: 'What kind of question is this?',
+    opts: ['Describe', 'Compare', 'Relate'], a: 2, why: 'It asks whether two measures go together, so it relates.' },
+  { q: 'In "Do reading scores differ between students who attended summer camp and students who did not?", what is the dependent variable?',
+    opts: ['Summer camp attendance', 'Reading score', 'The students'], a: 1, why: 'The reading score is the outcome. Camp attendance (yes or no) is the independent variable.' },
+]);
+</script>
+</body>
+</html>

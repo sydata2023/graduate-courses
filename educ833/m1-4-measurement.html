@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDUC 833 – Module 1 · Levels of measurement</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="course.css">
+</head>
+<body>
+<div class="mp">
+  <div class="mod-header">
+    <div class="course-brand">EDUC 833 &nbsp;·&nbsp;<span>Dr. Yoon's Quantitative Methods for Educational Leaders</span></div>
+    <div class="mod-header-top">
+      <div class="mod-badge">Module 1</div>
+      <div class="page-pos">Page 4 of 6</div>
+    </div>
+    <p class="mod-name">Quantitative Inquiry for School Leaders</p>
+    <h1 class="mod-title">Levels of measurement</h1>
+    <p class="mod-subtitle">Key idea 3 of 3 · How a variable is measured decides which statistics you can use</p>
+  </div>
+
+  <div class="key-idea"><strong>Key idea</strong>Every variable has a level of measurement. The level decides what you can do with it: you can average test scores, but you cannot average school names.</div>
+
+  <div class="section-card">
+    <div class="sec-eyebrow">📏 &nbsp;The four levels</div>
+    <table class="tbl">
+      <thead><tr><th>Level</th><th>What it means</th><th>School example</th></tr></thead>
+      <tbody>
+        <tr><td>Nominal</td><td>Categories with no order</td><td>School attended; meal eligibility (yes or no)</td></tr>
+        <tr><td>Ordinal</td><td>Ordered categories; the gaps are not equal</td><td>Performance level (Basic, Proficient, Advanced); one Likert item</td></tr>
+        <tr><td>Interval</td><td>Equal gaps, but no true zero</td><td>State test scale score</td></tr>
+        <tr><td>Ratio</td><td>Equal gaps and a true zero</td><td>Days absent; years of experience</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight-bar"><strong>In SPSS:</strong> the Measure column in Variable View has three choices: <em>Nominal</em>, <em>Ordinal</em>, and <em>Scale</em>. Interval and ratio variables are both set as <em>Scale</em>. You will use this in the <em>Convert to SPSS</em> activity.</div>
+  </div>
+
+  <div class="section-card">
+    <div class="sec-eyebrow">📄 &nbsp;Download</div>
+    <div class="reading-item"><span style="font-size:18px; flex-shrink:0;">📄</span>
+      <div><div><a href="https://dsuonline.instructure.com/courses/3116/files/242217/preview" target="_blank">Types_of_Scales.pdf</a></div>
+      <div style="font-size: 12px; color: #666; margin-top: 2px;">A one-page summary of the four levels, to keep beside you in SPSS.</div></div></div>
+  </div>
+
+  <div class="section-card">
+    <div class="sec-eyebrow">✅ &nbsp;Practice (not graded) · What level of measurement?</div>
+    <p class="sec-body">Eight variables a school leader might use. Pick the level for each one.</p>
+    <div id="lv"></div>
+  </div>
+
+  <p class="next-note">Next page: <strong>Weekend 1: preview and workshops</strong>. Use the <strong>Next</strong> button at the bottom of Canvas.</p>
+</div>
+<script src="check.js"></script>
+<script>
+selfCheck('lv', [
+  { q: 'Which elementary school a student attends', sub: 'Elm, Oak, or Pine Elementary', opts: ['Nominal','Ordinal','Interval','Ratio'], a: 0,
+    why: 'The schools are names with no order. Coding them 1, 2, 3 in SPSS does not make one "more" than another.' },
+  { q: 'Days absent this school year', sub: '0, 3, 12, 25 ...', opts: ['Nominal','Ordinal','Interval','Ratio'], a: 3,
+    why: 'The gaps are equal, and 0 means no absences at all, so it is a true zero. 20 days is twice as many as 10.' },
+  { q: 'State test performance level', sub: 'Below Basic, Basic, Proficient, Advanced', opts: ['Nominal','Ordinal','Interval','Ratio'], a: 1,
+    why: 'The levels have an order, but the distance between them is not equal or known.' },
+  { q: 'Eligible for free or reduced-price meals', sub: 'Yes or No', opts: ['Nominal','Ordinal','Interval','Ratio'], a: 0,
+    why: 'Two categories with no order. A yes-or-no variable is nominal.' },
+  { q: 'One survey item: "I feel safe at school"', sub: '1 = Strongly disagree ... 5 = Strongly agree', opts: ['Nominal','Ordinal','Interval','Ratio'], a: 1,
+    why: 'A single Likert item has an order, but we cannot be sure the gaps are equal. A total score from many items is often treated as Scale.' },
+  { q: 'Teacher\'s years of teaching experience', sub: '0, 2, 7, 15 ...', opts: ['Nominal','Ordinal','Interval','Ratio'], a: 3,
+    why: 'Equal gaps and a true zero (a first-year teacher has 0 years). 10 years is twice 5 years.' },
+  { q: 'Scale score on the state math test', sub: 'e.g., 2350 to 2800', opts: ['Nominal','Ordinal','Interval','Ratio'], a: 2,
+    why: 'The gaps between scores are treated as equal, but 0 is not a possible score and does not mean "no math skill." So it is interval.' },
+  { q: 'Class rank at graduation', sub: '1st, 2nd, 3rd ...', opts: ['Nominal','Ordinal','Interval','Ratio'], a: 1,
+    why: 'Ranks have an order, but the gap between 1st and 2nd can be very different from the gap between 2nd and 3rd.' },
+]);
+</script>
+</body>
+</html>
