@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which test? · EDUC 833</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: #f5f5f5; color: #1a1a1a; padding: 1.5rem 1rem; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .hdr { background: #1a2744; border-radius: 12px; padding: 1.5rem 1.75rem; margin-bottom: 1.25rem; }
+  .brand { font-size: 11px; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; color: #7eb3f0; padding-bottom: .7rem; margin-bottom: .9rem; border-bottom: .5px solid #2a3a5c; }
+  .brand span { font-family: 'Playfair Display', serif; font-size: 13px; letter-spacing: .02em; text-transform: none; color: #b8d0f0; margin-left: 8px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: 26px; color: #f0f4ff; margin: 0 0 6px; }
+  .sub { font-size: 14px; color: #a9bdd8; margin: 0; line-height: 1.6; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 1rem; }
+  .tab { font: inherit; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 20px; border: 1.5px solid #1a2744; background: #fff; color: #1a2744; cursor: pointer; }
+  .tab[aria-selected="true"] { background: #1a2744; color: #fff; }
+  .card { background: #fff; border: .5px solid #e0e0e0; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+  .eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #888; margin: 0 0 .5rem; }
+  .q { font-size: 17px; font-weight: 600; margin: 0 0 .9rem; line-height: 1.45; }
+  .opts { display: grid; gap: 10px; }
+  .opt { font: inherit; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1.5px solid #cfdcee; background: #E6F1FB; color: #0C447C; cursor: pointer; line-height: 1.45; }
+  .opt:hover { border-color: #185FA5; }
+  .opt strong { display: block; font-size: 15px; margin-bottom: 2px; }
+  .opt span { font-size: 13px; color: #185FA5; }
+  button:focus-visible { outline: 3px solid #7eb3f0; outline-offset: 2px; }
+  .trail { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem; padding: 0; list-style: none; }
+  .trail li { font-size: 12px; background: #f0f0f0; color: #444; padding: 4px 10px; border-radius: 14px; }
+  .nav { display: flex; gap: 8px; margin-top: 1rem; }
+  .link-btn { font: inherit; font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: 18px; border: 1.5px solid #1a2744; background: #fff; color: #1a2744; cursor: pointer; }
+  .result-head { background: #1a2744; color: #fff; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .result-head .eyebrow { color: #7eb3f0; }
+  .result-head h2 { font-family: 'Playfair Display', serif; font-size: 24px; margin: 0 0 4px; }
+  .result-head p { margin: 0; color: #c8d8f0; font-size: 14px; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .box { border-radius: 10px; padding: .85rem 1rem; font-size: 13.5px; line-height: 1.6; }
+  .box h3 { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 4px; }
+  .box.ex { background: #E1F5EE; color: #085041; }
+  .box.h0 { background: #EEEDFE; color: #3C3489; }
+  .box.spss { background: #FAEEDA; color: #633806; }
+  .box.report { background: #E6F1FB; color: #0C447C; }
+  .box.full { grid-column: 1 / -1; }
+  .box code { font-family: inherit; font-weight: 600; }
+  .learn { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { font-size: 12.5px; font-weight: 500; text-decoration: none; padding: 6px 12px; border-radius: 16px; background: #1a2744; color: #b8d0f0; }
+  .chip.plain { background: #f0f0f0; color: #444; }
+  .note { font-size: 12.5px; color: #5a4200; background: #FFFDE7; border-left: 3px solid #F9A825; border-radius: 6px; padding: 8px 12px; margin-top: 10px; line-height: 1.6; }
+  .pr .stmt { font-weight: 600; margin: 0 0 .6rem; line-height: 1.5; }
+  .pr .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pick { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 16px; border: 1.5px solid #185FA5; background: #fff; color: #185FA5; cursor: pointer; }
+  .pick:hover:not(:disabled) { background: #E6F1FB; }
+  .pick:disabled { cursor: default; opacity: .5; }
+  .pick.picked { opacity: 1; background: #185FA5; color: #fff; }
+  .fb { display: none; margin-top: 8px; font-size: 13.5px; line-height: 1.6; padding: 8px 12px; border-radius: 8px; }
+  .fb.show { display: block; } .fb.right { background: #E1F5EE; color: #085041; } .fb.wrong { background: #FAECE7; color: #712B13; }
+  .score { font-size: 14px; font-weight: 500; color: #1a2744; margin: 0 0 1rem; }
+  .foot { font-size: 11.5px; color: #888; text-align: center; margin-top: 1rem; line-height: 1.6; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 22px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <div class="brand">EDUC 833 <span>Dr. Yoon's Quantitative Methods for Educational Leaders</span></div>
+    <h1>Which test fits my question?</h1>
+    <p class="sub">Answer a few short questions about your research question and your data. You will get the test that fits, an example from a school, and where to learn it in this course.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-c" aria-selected="true" aria-controls="chooser">Find my test</button>
+    <button class="tab" role="tab" id="tab-p" aria-selected="false" aria-controls="practice">Practice with scenarios</button>
+  </div>
+
+  <section id="chooser" role="tabpanel" aria-labelledby="tab-c" aria-live="polite"></section>
+  <section id="practice" role="tabpanel" aria-labelledby="tab-p" hidden></section>
+
+  <p class="foot">Covers the tests taught in EDUC 833. Nothing you click is saved or sent.<br>When your data or design is more complex, check with Dr. Yoon before you choose a test.</p>
+</div>
+
+<script>
+const YT = id => 'https://youtu.be/' + id;
+const V = {
+  v2: { label: 'Video 2 · Describing Your School in Numbers', url: YT('wi9c8w9hmnk') },
+  v3: { label: 'Video 3 · Is the Difference Real?', url: YT('nTRjcoUT3ZI') },
+  v4: { label: 'Video 4 · More Than Two Groups', url: YT('hDettSExfmk') },
+  v5: { label: 'Video 5 · Does One Thing Predict Another?', url: YT('nzKQE4CTYsg') },
+  v6: { label: 'Video 6 · Are These Two Things Related?', url: YT('tWIkcDH90nQ') },
+};
+
+/* Decision tree. Each node: question + options. An option goes to another node (next) or a result (result). */
+const NODES = {
+  start: { q: 'What does your research question ask?', opts: [
+    { t: 'Describe', d: 'What does the data look like? (e.g., average attendance, percent proficient)', next: 'descType' },
+    { t: 'Compare', d: 'Is there a difference between groups, or between two time points?', next: 'outcome' },
+    { t: 'Relate', d: 'Do two things go together, or does one predict the other?', next: 'relTypes' },
+  ]},
+  descType: { q: 'What kind of variable are you describing?', opts: [
+    { t: 'Numbers on a scale', d: 'Test scores, days absent, years of experience', result: 'descNum' },
+    { t: 'Categories', d: 'Grade level, school, proficient or not, yes or no', result: 'descCat' },
+  ]},
+  outcome: { q: 'What kind of outcome are you comparing?', opts: [
+    { t: 'Numbers on a scale', d: 'Test scores, days absent, a survey scale score', next: 'sameOrDiff' },
+    { t: 'Categories', d: 'Passed or not, chronically absent or not, enrolled or not', result: 'chi' },
+  ]},
+  sameOrDiff: { q: 'Are you comparing different people, or the same people measured more than once?', opts: [
+    { t: 'Different people in each group', d: 'e.g., tutored students vs. students who were not tutored', next: 'howMany' },
+    { t: 'The same people, measured twice', d: 'e.g., the same students in fall and in spring', result: 'paired' },
+    { t: 'The same people, measured three or more times', d: 'e.g., fall, winter, and spring benchmark scores', result: 'rm' },
+  ]},
+  howMany: { q: 'How many groups are you comparing?', opts: [
+    { t: 'Two groups', d: 'e.g., tutored vs. not tutored; School A vs. School B', result: 'indT' },
+    { t: 'Three or more groups', d: 'e.g., grades 6, 7, and 8; three schools', result: 'anova' },
+  ]},
+  relTypes: { q: 'What kinds of variables are the two things?', opts: [
+    { t: 'Both are numbers on a scale', d: 'e.g., days absent and reading score', next: 'assocOrPredict' },
+    { t: 'Both are categories', d: 'e.g., free or reduced lunch status and on-track to graduate (yes or no)', result: 'chi' },
+    { t: 'One is a category, one is a number', d: 'e.g., school and test score', next: 'outcomeIsCat' },
+  ]},
+  assocOrPredict: { q: 'What do you want to know?', opts: [
+    { t: 'How strongly they go together', d: 'Strength and direction of the relationship', result: 'pearson' },
+    { t: 'How well one predicts the other', d: 'Predict an outcome from one predictor', result: 'reg' },
+  ]},
+  outcomeIsCat: { q: 'Which one is the outcome?', opts: [
+    { t: 'The number is the outcome', d: 'e.g., does test score differ by school? This is really a comparison of groups.', next: 'sameOrDiff' },
+    { t: 'The category is the outcome', d: 'e.g., does attendance predict graduating (yes or no)?', result: 'logit' },
+  ]},
+};
+
+const R = {
+  descNum: { name: 'Descriptive statistics (mean, median, standard deviation)', what: 'Summarizes a numeric variable: its center, its spread, and its shape.',
+    ex: 'What is the average number of days absent for 9th graders, and how much does it vary?',
+    h0: 'No hypothesis test. You are describing, not testing.',
+    spss: 'Analyze → Descriptive Statistics → Descriptives (or Explore, for a histogram and boxplot).',
+    report: 'M, SD, n, and the range. Look at the histogram for skew and outliers.',
+    vids: ['v2'], acts: 'Grouped Frequency; Descriptives and charts', ch: 'Vieira Ch. 12',
+    tip: 'Disaggregate by subgroup to see who the average hides. Describe gaps as differences in opportunity, not as deficits in students.' },
+  descCat: { name: 'Frequencies and percentages', what: 'Counts how many cases fall in each category.',
+    ex: 'What percent of students in each grade scored proficient in math?',
+    h0: 'No hypothesis test. You are describing, not testing.',
+    spss: 'Analyze → Descriptive Statistics → Frequencies (add a bar chart under Charts).',
+    report: 'n and % for each category.',
+    vids: ['v2'], acts: 'Grouped Frequency', ch: 'Vieira Ch. 9' },
+  indT: { name: 'Independent-samples t-test', what: 'Tests whether the means of two separate groups are different.',
+    ex: 'Did students in the after-school tutoring program score higher in reading than students who were not in it?',
+    h0: 'The two group means are equal.',
+    spss: 'Analyze → Compare Means → Independent-Samples T Test.',
+    report: 't(df), p, each group\'s M and SD, and Cohen\'s d. Check Levene\'s test for equal variances.',
+    vids: ['v3'], acts: 'Independent Samples T-test; Report Statistics in APA', ch: 'Vieira Ch. 17' },
+  paired: { name: 'Paired-samples t-test', what: 'Tests whether the same people changed between two measurements.',
+    ex: 'Did teachers\' confidence scores change from the start to the end of a coaching program?',
+    h0: 'The mean difference between the two measurements is zero.',
+    spss: 'Analyze → Compare Means → Paired-Samples T Test.',
+    report: 't(df), p, M and SD at each time, and Cohen\'s d.',
+    vids: ['v3'], acts: 'Paired Samples T-test; Report Statistics in APA', ch: 'Vieira Ch. 19' },
+  anova: { name: 'One-way ANOVA', what: 'Tests whether the means of three or more separate groups are different.',
+    ex: 'Do average days absent differ across grades 6, 7, and 8?',
+    h0: 'All group means are equal.',
+    spss: 'Analyze → Compare Means → One-Way ANOVA (ask for descriptives, effect size, and a post hoc test such as Tukey).',
+    report: 'F(df between, df within), p, eta squared, and the post hoc results that show which groups differ.',
+    vids: ['v4'], acts: 'One-Way ANOVA; Report Statistics in APA', ch: 'Vieira Ch. 18' },
+  rm: { name: 'Repeated-measures ANOVA', what: 'Tests whether the same people changed across three or more measurements.',
+    ex: 'Did students\' benchmark scores change from fall to winter to spring?',
+    h0: 'The means at every time point are equal.',
+    spss: 'Analyze → General Linear Model → Repeated Measures.',
+    report: 'F, df, p, and partial eta squared.',
+    vids: [], acts: 'Not practiced in this course', ch: 'Vieira Ch. 20',
+    beyond: 'This test goes beyond EDUC 833. For now, you could compare two of the time points with a paired-samples t-test, or talk with Dr. Yoon.' },
+  pearson: { name: 'Pearson correlation', what: 'Measures the strength and direction of the relationship between two numeric variables, from −1 to +1.',
+    ex: 'Is the number of days a student is absent related to their reading score?',
+    h0: 'There is no linear relationship (r = 0).',
+    spss: 'Analyze → Correlate → Bivariate (check Pearson). Make a scatterplot first.',
+    report: 'r(df), p, and n. r itself is the effect size.',
+    vids: ['v5'], acts: 'Bivariate Pearson Correlation; Report Statistics in APA', ch: 'Vieira Ch. 21',
+    tip: 'A correlation does not show that one thing causes the other.' },
+  reg: { name: 'Simple linear regression', what: 'Uses one predictor to predict a numeric outcome, and shows how much the outcome changes for each one-unit change in the predictor.',
+    ex: 'How well do hours of teacher professional development predict teachers\' scores on a classroom observation rubric?',
+    h0: 'The predictor does not predict the outcome (slope = 0).',
+    spss: 'Analyze → Regression → Linear (outcome as Dependent, predictor as Independent).',
+    report: 'R², F(df), p, and the slope (B) with its p-value.',
+    vids: ['v5'], acts: 'Simple Linear Regression; Report Statistics in APA', ch: 'Vieira Ch. 22' },
+  chi: { name: 'Chi-square test of independence', what: 'Tests whether two categorical variables are related, by comparing the counts you observed with the counts you would expect if they were not related.',
+    ex: 'Is participation in a mentoring program (yes or no) related to being on track to graduate (yes or no)?',
+    h0: 'The two variables are not related (they are independent).',
+    spss: 'Analyze → Descriptive Statistics → Crosstabs (Statistics: Chi-square, Phi and Cramer\'s V; Cells: row percentages).',
+    report: 'χ²(df, N = n), p, and Cramér\'s V (or phi for a 2 × 2 table).',
+    vids: ['v6'], acts: 'Chi-Square Test of Independence; Report Statistics in APA', ch: 'Vieira Ch. 14' },
+  logit: { name: 'Logistic regression', what: 'Predicts a yes-or-no outcome from one or more predictors.',
+    ex: 'Does 9th-grade attendance predict whether a student graduates on time?',
+    h0: 'The predictor does not change the odds of the outcome.',
+    spss: 'Analyze → Regression → Binary Logistic.',
+    report: 'Odds ratio, its confidence interval, and p.',
+    vids: [], acts: 'Not practiced in this course', ch: 'Vieira Ch. 23',
+    beyond: 'This test goes beyond EDUC 833. For now, you could group the predictor into categories (e.g., chronically absent or not) and use a chi-square test, or talk with Dr. Yoon.' },
+};
+
+const chooser = document.getElementById('chooser');
+let path = [];
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function trailHTML() {
+  if (!path.length) return '';
+  return '<ul class="trail" aria-label="Your answers">' + path.map(p => `<li>${esc(p.answer)}</li>`).join('') + '</ul>';
+}
+
+function navHTML() {
+  return path.length ? `<div class="nav"><button class="link-btn" data-act="back">← Back</button><button class="link-btn" data-act="restart">Start over</button></div>` : '';
+}
+
+function renderNode(id) {
+  const n = NODES[id];
+  chooser.innerHTML = `<div class="card">
+    <p class="eyebrow">Step ${path.length + 1}</p>
+    ${trailHTML()}
+    <p class="q" id="q">${esc(n.q)}</p>
+    <div class="opts" role="group" aria-labelledby="q">
+      ${n.opts.map((o, i) => `<button class="opt" data-i="${i}"><strong>${esc(o.t)}</strong><span>${esc(o.d)}</span></button>`).join('')}
+    </div>
+    ${navHTML()}
+  </div>`;
+  chooser.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+    const o = n.opts[+b.dataset.i];
+    path.push({ node: id, answer: o.t });
+    o.next ? renderNode(o.next) : renderResult(o.result);
+  }));
+  wireNav();
+  focusFirst();
+}
+
+function renderResult(key) {
+  const r = R[key];
+  const vids = r.vids.map(v => `<a class="chip" href="${V[v].url}" target="_blank" rel="noopener">▶ ${esc(V[v].label)}</a>`).join('');
+  chooser.innerHTML = `<div class="card">
+    ${trailHTML()}
+    <div class="result-head" tabindex="-1" id="res">
+      <p class="eyebrow">Your test</p>
+      <h2>${esc(r.name)}</h2>
+      <p>${esc(r.what)}</p>
+    </div>
+    <div class="grid">
+      <div class="box ex"><h3>School example</h3>${esc(r.ex)}</div>
+      <div class="box h0"><h3>Null hypothesis</h3>${esc(r.h0)}</div>
+      <div class="box spss"><h3>In SPSS</h3>${esc(r.spss)}</div>
+      <div class="box report"><h3>What to report</h3>${esc(r.report)}</div>
+    </div>
+    ${r.beyond ? `<p class="note">${esc(r.beyond)}</p>` : ''}
+    ${r.tip ? `<p class="note">${esc(r.tip)}</p>` : ''}
+    <div class="learn">
+      ${vids}
+      <span class="chip plain">SPSS activity: ${esc(r.acts)}</span>
+      <span class="chip plain">Read: ${esc(r.ch)}</span>
+    </div>
+    ${navHTML()}
+  </div>`;
+  wireNav();
+  document.getElementById('res').focus();
+}
+
+function wireNav() {
+  chooser.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.act === 'restart') { path = []; renderNode('start'); return; }
+    const last = path.pop();
+    renderNode(last.node);
+  }));
+}
+
+function focusFirst() {
+  if (path.length) { const f = chooser.querySelector('.opt'); if (f) f.focus(); }
+}
+
+/* Practice scenarios */
+const CHOICES = { indT: 'Independent t-test', paired: 'Paired t-test', anova: 'One-way ANOVA', pearson: 'Pearson correlation', reg: 'Simple regression', chi: 'Chi-square' };
+const SCEN = [
+  { s: 'A principal wants to know whether 3rd graders who attended a summer reading camp scored higher on the fall reading benchmark than 3rd graders who did not attend.', a: 'indT',
+    why: 'Two separate groups (camp, no camp) and a numeric outcome (benchmark score).' },
+  { s: 'A district compares average teacher-retention survey scores across its four middle schools.', a: 'anova',
+    why: 'Four separate groups and a numeric outcome. With three or more groups, use ANOVA instead of several t-tests.' },
+  { s: 'An assistant principal asks whether the same 40 students had fewer office referrals in the semester after a restorative practices program began than in the semester before.', a: 'paired',
+    why: 'The same students measured twice, with a numeric outcome (number of referrals).' },
+  { s: 'A leadership team asks whether students\' sense of belonging scores go along with their GPA.', a: 'pearson',
+    why: 'Two numeric variables, and the question is how strongly they go together.' },
+  { s: 'A high school asks whether students who took a dual-enrollment course (yes or no) are more likely to enroll in college the next fall (yes or no).', a: 'chi',
+    why: 'Both variables are categories, so you compare counts with a chi-square test.' },
+  { s: 'A superintendent wants to predict 8th-grade math scores from the number of minutes students spent in an online math practice program.', a: 'reg',
+    why: 'One numeric predictor and a numeric outcome, and the question is about prediction.' },
+  { s: 'A curriculum director asks whether students\' reading scores differ between the three reading curricula used in the district.', a: 'anova',
+    why: 'Three separate groups (curricula) and a numeric outcome.' },
+  { s: 'A principal asks whether the percent of chronically absent students differs between students who ride the bus and students who do not.', a: 'chi',
+    why: 'Chronically absent is a yes-or-no category, and bus rider is a category too. Two categorical variables call for chi-square.' },
+];
+
+const practice = document.getElementById('practice');
+function renderPractice() {
+  let right = 0, done = 0;
+  practice.innerHTML = `<div class="card"><p class="eyebrow">Practice</p><p class="q" style="margin-bottom:.4rem">Which test fits each school scenario?</p><p class="score" id="score">0 of ${SCEN.length} answered</p><div id="plist"></div><div class="nav"><button class="link-btn" id="reset">Try again</button></div></div>`;
+  const list = practice.querySelector('#plist');
+  SCEN.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card pr';
+    c.innerHTML = `<p class="stmt" id="ps${i}">${i + 1}. ${esc(it.s)}</p>
+      <div class="btns" role="group" aria-labelledby="ps${i}">${Object.entries(CHOICES).map(([k, l]) => `<button class="pick" data-k="${k}">${l}</button>`).join('')}</div>
+      <div class="fb" aria-live="polite"></div>`;
+    c.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
+      const ok = b.dataset.k === it.a;
+      c.querySelectorAll('.pick').forEach(x => x.disabled = true);
+      b.classList.add('picked');
+      const fb = c.querySelector('.fb');
+      fb.className = 'fb show ' + (ok ? 'right' : 'wrong');
+      fb.innerHTML = `<strong>${ok ? 'Yes. ' : 'Not quite. Best fit: ' + CHOICES[it.a] + '. '}</strong>${esc(it.why)}`;
+      done++; if (ok) right++;
+      practice.querySelector('#score').textContent = done === SCEN.length ? `You got ${right} of ${SCEN.length}.` : `${done} of ${SCEN.length} answered`;
+    }));
+    list.appendChild(c);
+  });
+  practice.querySelector('#reset').addEventListener('click', renderPractice);
+}
+
+/* Tabs */
+const tabs = { 'tab-c': chooser, 'tab-p': practice };
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => { x.setAttribute('aria-selected', x === t); tabs[x.id].hidden = x !== t; });
+}));
+
+renderNode('start');
+renderPractice();
+</script>
+</body>
+</html>
