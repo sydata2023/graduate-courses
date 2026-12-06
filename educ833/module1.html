@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDUC 833 – Module 1: Quantitative Inquiry for School Leaders</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f5f5f5; padding: 2rem 1rem; color: #1a1a1a; }
+    .mp { max-width: 860px; margin: 0 auto; }
+
+    .mod-header { background: #1a2744; border-radius: 12px; padding: 1.75rem 2rem; margin-bottom: 1.5rem; }
+    .course-brand { font-size: 11px; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: #7eb3f0; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 0.5px solid #2a3a5c; }
+    .course-brand span { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: none; color: #b8d0f0; margin-left: 8px; }
+    .mod-header-top { display: flex; align-items: center; gap: 12px; margin-bottom: 0.9rem; }
+    .mod-badge { background: #7eb3f0; color: #0a1628; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 13px; border-radius: 20px; white-space: nowrap; }
+    .mod-weeks { font-size: 11px; color: #7eb3f0; border: 0.5px solid #7eb3f0; padding: 4px 10px; border-radius: 20px; white-space: nowrap; margin-left: auto; }
+    .mod-title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #f0f4ff; margin: 0 0 5px; line-height: 1.3; }
+    .mod-subtitle { font-size: 13px; color: #8fa8c8; margin: 0; }
+
+    .section-card { background: #ffffff; border: 0.5px solid #e0e0e0; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    .sec-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #888; margin-bottom: 0.75rem; }
+    .sec-body { font-size: 13px; color: #444; line-height: 1.75; }
+
+    .install-banner { background: #1a2744; border-radius: 10px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; margin-top: 1rem; }
+    .install-text { font-size: 13px; color: #c8d8f0; line-height: 1.5; }
+    .install-text strong { color: #7eb3f0; }
+
+    .la-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 0.75rem; }
+    .la-card { background: #E6F1FB; border-radius: 10px; padding: 0.9rem 1rem; display: flex; align-items: flex-start; gap: 10px; text-decoration: none; transition: opacity 0.15s; }
+    .la-card:hover { opacity: 0.82; }
+    .la-num { width: 28px; height: 28px; border-radius: 50%; background: #185FA5; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .la-title { font-size: 12px; font-weight: 500; color: #0C447C; margin: 0 0 2px; }
+    .la-desc { font-size: 11px; color: #185FA5; margin: 0; }
+
+    .assess-card { border-radius: 10px; padding: 1rem; display: flex; align-items: flex-start; gap: 10px; text-decoration: none; transition: opacity 0.15s; margin-top: 0.75rem; }
+    .assess-card:hover { opacity: 0.82; }
+    .assess-card.cr { background: #E1F5EE; }
+    .assess-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .assess-icon.cr { background: #0F6E56; color: #fff; }
+    .assess-title { font-size: 13px; font-weight: 500; margin: 0 0 3px; color: #085041; }
+    .assess-desc { font-size: 11px; margin: 0; color: #0F6E56; }
+
+    .reading-list { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 8px; }
+    .reading-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; background: #f8f8f8; border-radius: 8px; font-size: 13px; color: #333; line-height: 1.5; }
+    .reading-item a { color: #185FA5; text-decoration: none; font-weight: 500; }
+    .reading-item a:hover { text-decoration: underline; }
+    .reading-note { font-size: 11px; color: #993C1D; background: #FAECE7; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+
+    .tip-bar { background: #FAEEDA; border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: #633806; margin-bottom: 1.25rem; }
+
+    /* Dr. Yoon series banner */
+    .series-banner { background: #1a2744; border-radius: 10px; padding: 10px 16px; display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem; }
+    .series-text { font-size: 12px; color: #7eb3f0; font-weight: 500; }
+    .series-text span { color: #c8d8f0; font-weight: 300; margin-left: 4px; }
+
+    .videos-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #888; margin-bottom: 0.75rem; }
+    .videos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.25rem; }
+    .video-card { background: #ffffff; border: 0.5px solid #e0e0e0; border-radius: 12px; overflow: hidden; }
+    .video-embed { width: 100%; aspect-ratio: 16/9; }
+    .video-embed iframe { width: 100%; height: 100%; border: none; display: block; }
+    .video-info { padding: 10px 12px; }
+    .video-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-bottom: 5px; }
+    .video-label.dr { background: #1a2744; color: #7eb3f0; }
+    .video-label.ext { background: #f0f0f0; color: #666; }
+    .video-title { font-size: 12px; font-weight: 500; color: #1a1a1a; margin: 0 0 4px; line-height: 1.4; }
+    .video-desc { font-size: 11px; color: #666; line-height: 1.5; margin: 0 0 3px; }
+    .video-meta { font-size: 11px; color: #888; margin: 0; }
+
+    .video-card-wide { background: #ffffff; border: 0.5px solid #e0e0e0; border-radius: 12px; overflow: hidden; margin-bottom: 1.25rem; }
+
+
+    .obj-list { margin: 0.75rem 0 0 1.1rem; padding: 0; font-size: 13px; color: #444; line-height: 1.8; }
+    .gq { background: #E6F1FB; border-radius: 10px; padding: 10px 14px; font-size: 13px; color: #0C447C; margin-top: 0.9rem; line-height: 1.6; }
+    .gq strong { color: #185FA5; }
+    .wk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 0.75rem; }
+    .wk { border-radius: 10px; padding: 0.9rem 1rem; background: #f8f8f8; }
+    .wk-day { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #185FA5; margin: 0 0 3px; }
+    .wk-title { font-size: 13px; font-weight: 600; color: #1a2744; margin: 0 0 4px; }
+    .wk-desc { font-size: 12px; color: #555; line-height: 1.6; margin: 0; }
+    .check { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 6px; }
+    .check li { font-size: 13px; color: #333; background: #f8f8f8; border-radius: 8px; padding: 8px 12px; line-height: 1.5; }
+    .check li::before { content: "☐"; margin-right: 8px; color: #185FA5; }
+    .task { background: #f8f8f8; border-radius: 10px; padding: 1rem 1.1rem; margin-top: 0.75rem; font-size: 13px; color: #333; line-height: 1.7; }
+    .task h3 { font-size: 13px; font-weight: 600; color: #1a2744; margin: 0 0 6px; }
+    .task ol { margin: 0.25rem 0 0.5rem 1.1rem; padding: 0; }
+    .task .eg { font-size: 12px; color: #085041; background: #E1F5EE; border-radius: 8px; padding: 8px 12px; margin-top: 6px; }
+    .interactive { width: 100%; height: 1500px; border: none; display: block; }
+    .video-single { max-width: 560px; }
+    @media (max-width: 600px) { .wk-grid { grid-template-columns: 1fr; } }
+
+    @media (max-width: 600px) {
+      .la-grid { grid-template-columns: 1fr; }
+      .videos-grid { grid-template-columns: 1fr; }
+      .mod-header-top { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+<div class="mp">
+
+  <div class="mod-header">
+    <div class="course-brand">
+      EDUC 833 &nbsp;·&nbsp;<span>Dr. Yoon's Quantitative Methods for Educational Leaders</span>
+    </div>
+    <div class="mod-header-top">
+      <div class="mod-badge">Module 1</div>
+      <div class="mod-weeks">Week 1 · Weekend session</div>
+    </div>
+    <h1 class="mod-title">Quantitative Inquiry for School Leaders</h1>
+    <p class="mod-subtitle">From a problem of practice to measurable questions, variables, and your first SPSS file</p>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="section-card">
+    <div class="sec-eyebrow">ℹ️ &nbsp;Overview</div>
+    <p class="sec-body">Welcome to EDUC 833! In EDUC 805 you framed a problem of practice, and in your qualitative course you learned to listen closely to people's experiences. In this course you add a second way of seeing: numbers. School leaders use data every day, from attendance reports to state test results. This course helps you ask better questions of that data and answer them with care.</p>
+    <p class="sec-body" style="margin-top: 0.6rem;">This is not a math course. You will not memorize formulas. We focus on <strong>when</strong> and <strong>why</strong> to use each tool, and on what the results mean for students and schools. In this first module, you will turn your problem of practice into questions that numbers can answer, learn the four levels of measurement, and set up your first data file in SPSS.</p>
+    <div class="gq"><strong>Guiding question:</strong> What can numbers tell me about my problem of practice, and what can they not tell me?</div>
+    <div class="sec-eyebrow" style="margin-top: 1.1rem; margin-bottom: 0;">🎯 &nbsp;By the end of this module, you will be able to</div>
+    <ol class="obj-list">
+      <li>Explain the role of quantitative research in school leadership.</li>
+      <li>Write research questions that describe, compare, or relate, and name the variables in each one.</li>
+      <li>Identify the level of measurement of a variable (nominal, ordinal, interval, ratio).</li>
+      <li>Set up a data file in SPSS, with each variable's type and measure defined.</li>
+    </ol>
+    <div class="install-banner">
+      <div style="font-size:22px; flex-shrink:0;">💾</div>
+      <div class="install-text"><strong>Action required:</strong> Download and install <strong>SPSS</strong> before the Sunday lab. If you cannot install SPSS, install <strong>Jamovi</strong> (free) instead. Its menus are similar, and all course activities can be done in it.</div>
+    </div>
+  </div>
+
+  <!-- WEEKEND -->
+  <div class="section-card">
+    <div class="sec-eyebrow">🗓️ &nbsp;Weekend session 1</div>
+    <p class="sec-body">We meet three times this weekend. Times and the meeting link are in the Canvas announcements.</p>
+    <div class="wk-grid">
+      <div class="wk">
+        <p class="wk-day">Friday evening</p>
+        <p class="wk-title">Welcome and orientation</p>
+        <p class="wk-desc">Meet your classmates and critical-friend group. Tour the course, the assignments, and Canvas. A short talk: why numbers, and why not to fear them.</p>
+      </div>
+      <div class="wk">
+        <p class="wk-day">Saturday morning</p>
+        <p class="wk-title">From problem to questions</p>
+        <p class="wk-desc">Bring your problem of practice from EDUC 805. In groups, turn it into measurable questions and name the variables. We also open the Mini Study scenario.</p>
+      </div>
+      <div class="wk">
+        <p class="wk-day">Sunday</p>
+        <p class="wk-title">SPSS lab</p>
+        <p class="wk-desc">Open SPSS together, learn Data View and Variable View, and start the <em>Convert to SPSS</em> activity. Bring a laptop with SPSS or Jamovi installed.</p>
+      </div>
+    </div>
+    <div class="sec-eyebrow" style="margin-top: 1.1rem; margin-bottom: 0;">✔️ &nbsp;Before Friday</div>
+    <ul class="check">
+      <li>Watch Video 1, <em>What Is Data Telling You?</em> (below).</li>
+      <li>Read Vieira Ch. 1–2 and Bueno de Mesquita &amp; Fowler Ch. 1.</li>
+      <li>Install SPSS (or Jamovi).</li>
+      <li>Find your problem of practice statement from EDUC 805.</li>
+    </ul>
+  </div>
+
+  <!-- ASSESSMENTS -->
+  <div class="section-card">
+    <div class="sec-eyebrow">✅ &nbsp;Assessments for this module</div>
+    <p style="font-size: 12px; color: #888; margin-bottom: 0.75rem;">Complete both learning activities and the chapter reading. Activities count toward <strong>Quantitative Inquiry Foundations</strong>.</p>
+    <div class="la-grid">
+      <a class="la-card" href="https://dsuonline.instructure.com/courses/3116/discussion_topics/28716?module_item_id=147290" target="_blank">
+        <div class="la-num">1</div>
+        <div><p class="la-title">From Problem to Measurable Questions</p><p class="la-desc">Post in the discussion →</p></div>
+      </a>
+      <a class="la-card" href="https://dsuonline.instructure.com/courses/3116/assignments/39874?module_item_id=147354" target="_blank">
+        <div class="la-num">2</div>
+        <div><p class="la-title">Convert to SPSS</p><p class="la-desc">Go to activity →</p></div>
+      </a>
+    </div>
+
+    <div class="task">
+      <h3>Activity 1 · From Problem to Measurable Questions</h3>
+      Start this on Saturday with your group, then post it by the end of the week.
+      <ol>
+        <li>Restate your problem of practice in two or three sentences.</li>
+        <li>Write three research questions about it: one that <strong>describes</strong>, one that <strong>compares</strong> groups, and one that <strong>relates</strong> two things.</li>
+        <li>For each question, list the variables and the level of measurement of each one.</li>
+        <li>In one or two sentences, name something about your problem that numbers <em>cannot</em> tell you.</li>
+        <li>Reply to two classmates in your critical-friend group. Suggest one way to make a question clearer or more measurable.</li>
+      </ol>
+      <div class="eg"><strong>Example.</strong> Problem: many 9th graders at our high school are chronically absent. Describe: <em>What percent of 9th graders missed 10% or more of school days last year?</em> Compare: <em>Do days absent differ between students who had an advisory teacher and students who did not?</em> Relate: <em>Is the number of days absent related to first-semester GPA?</em></div>
+    </div>
+
+    <div class="sec-eyebrow" style="margin-top: 1rem; margin-bottom: 0.25rem;">📋 &nbsp;Mini Study</div>
+    <div class="reading-item">
+      <span style="font-size:18px; flex-shrink:0;">🧭</span>
+      <div><strong>Designing a Mini Study begins this week.</strong> We open the scenario and template on Saturday. Your full proposal is due at the end of Module 3.</div>
+    </div>
+
+    <div class="sec-eyebrow" style="margin-top: 1rem; margin-bottom: 0.25rem;">📖 &nbsp;Chapter Reading</div>
+    <a class="assess-card cr" href="https://dsuonline.instructure.com/courses/3116/assignments/39866?module_item_id=147289" target="_blank">
+      <div class="assess-icon cr">📖</div>
+      <div><p class="assess-title">Chapter Reading</p><p class="assess-desc">Go to assignment →</p></div>
+    </a>
+  </div>
+
+  <!-- READINGS -->
+  <div class="section-card">
+    <div class="sec-eyebrow">📚 &nbsp;Required readings &amp; downloads</div>
+    <div class="reading-list">
+      <div class="reading-item">
+        <span style="font-size:18px; flex-shrink:0;">📘</span>
+        <div>Vieira (2025), <em>An Introduction to Applied Statistics</em> — Ch. 1: An Introduction to Applied Statistics; Ch. 2: Statistics: Descriptive, Inferential, and Correlational</div>
+      </div>
+      <div class="reading-item">
+        <span style="font-size:18px; flex-shrink:0;">📗</span>
+        <div>Bueno de Mesquita &amp; Fowler (2021), <em>Thinking Clearly with Data</em> — Ch. 1: Thinking Clearly in a Data-Driven Age</div>
+      </div>
+      <div class="reading-item">
+        <span style="font-size:18px; flex-shrink:0;">📄</span>
+        <div>
+          <div>Download: <a href="https://dsuonline.instructure.com/courses/3116/files/242217/preview" target="_blank">Types_of_Scales.pdf</a></div>
+          <div style="font-size: 12px; color: #666; margin-top: 2px;">The four levels of measurement: nominal, ordinal, interval, and ratio</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="tip-bar">
+    💡 &nbsp;<span>Watch Dr. Yoon's video before the Friday session. It sets up everything in this module.</span>
+  </div>
+  <div class="videos-eyebrow">▶️ &nbsp;Video to watch</div>
+  <div class="series-banner">
+    <span style="font-size:16px;">🎬</span>
+    <span class="series-text">Numbers That Lead · Dr. Yoon's Quantitative Methods Video Series <span>— made specifically for this course</span></span>
+  </div>
+  <div class="videos-grid">
+    <div class="video-card">
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/g25hWAcc3SA"
+          title="Video 1: What Is Data Telling You?"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+      <div class="video-info">
+        <div class="video-label dr">Dr. Yoon · Video 1</div>
+        <p class="video-title">What Is Data Telling You?</p>
+        <p class="video-desc">An introduction to thinking with data: variables, levels of measurement, and what numbers can and cannot say about a school.</p>
+        <p class="video-meta">12:14</p>
+      </div>
+    </div>
+    <div class="video-card" style="display:flex; align-items:center; justify-content:center; background:#f8f8f8;">
+      <div style="padding: 1.25rem; font-size: 13px; color: #444; line-height: 1.7;">
+        <strong style="color:#1a2744;">While you watch, ask yourself:</strong>
+        <ul style="margin: 0.4rem 0 0 1.1rem; padding: 0;">
+          <li>Which data does my school already collect about my problem?</li>
+          <li>What is each variable's level of measurement?</li>
+          <li>Whose story might these numbers leave out?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRACTICE -->
+  <div class="section-card">
+    <div class="sec-eyebrow">🧩 &nbsp;Practice (not graded)</div>
+    <p class="sec-body" style="margin-bottom: 0.75rem;">Check your understanding of levels of measurement before you set up your SPSS file.</p>
+    <a class="la-card" href="https://sydata2023.github.io/graduate-courses/educ833/m1-levels.html" target="_blank" style="max-width: 420px;">
+      <div class="la-num">?</div>
+      <div><p class="la-title">What level of measurement?</p><p class="la-desc">Eight school variables, instant feedback. Opens in a new tab →</p></div>
+    </a>
+  </div>
+
+</div>
+</body>
+</html>
