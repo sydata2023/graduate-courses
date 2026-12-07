@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EDUC 833 – Module 1 · Convert to SPSS</title>
+  <title>EDUC 833 – Module 1 · SPSS Lab 1: Convert to SPSS</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="course.css">
-  <style>.rubric td:first-child { white-space: normal; } .rubric td:last-child { text-align: right; white-space: nowrap; font-weight: 600; color: #1a2744; } .total td { font-weight: 700; color: #1a2744; border-top: 1px solid #ccc; } .due { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .75rem; } .due span { font-size: 14.5px; background: #E6F1FB; color: #0C447C; border-radius: 14px; padding: 5px 12px; } .steps li { margin-bottom: .35rem; }</style>
+  <style>.due { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .75rem; } .due span { font-size: 14.5px; background: #E6F1FB; color: #0C447C; border-radius: 14px; padding: 5px 12px; } .steps li { margin-bottom: .35rem; }</style>
 </head>
 <body>
 <div class="mp">
@@ -14,65 +14,118 @@
     <div class="course-brand">EDUC 833 &nbsp;·&nbsp;<span>Dr. Yoon's Quantitative Methods for Educational Leaders</span></div>
     <div class="mod-header-top">
       <div class="mod-badge">Module 1</div>
-      <div class="page-pos">Activity 2 · SPSS</div>
+      <div class="page-pos">Weekly task 2 · SPSS Lab</div>
     </div>
     <p class="mod-name">Quantitative Inquiry for School Leaders</p>
-    <h1 class="mod-title">Convert to SPSS</h1>
-    <p class="mod-subtitle">Set up your first data file: Variable View, then Data View</p>
+    <h1 class="mod-title">SPSS Lab 1: Convert to SPSS</h1>
+    <p class="mod-subtitle">Turn a paper data sheet into your first SPSS data file</p>
   </div>
 
   <div class="section-card">
     <div class="sec-eyebrow">🎯 &nbsp;Purpose</div>
-    <p class="sec-body">Before you can analyze data, you have to set it up correctly. In this activity you take a small dataset and build it as an SPSS file. You define every variable first (Variable View), then enter the data (Data View). We start this together in the Sunday SPSS lab.</p>
-    <div class="due"><span>Submit in Canvas</span><span>Due Sunday, 11:59 PM</span><span>10 points</span></div>
+    <p class="sec-body">Before you can analyze data, you have to set it up correctly. In this lab you take a paper data sheet from a 9th-grade attendance project and build it as an SPSS file. You define every variable first (Variable View), enter the data (Data View), and then check your file with one quick output. We start this together in the Sunday SPSS workshop.</p>
+    <div class="due"><span>Submit in Canvas</span><span>Due Sunday, 11:59 PM</span><span>Complete / incomplete</span></div>
   </div>
 
   <div class="section-card">
     <div class="sec-eyebrow">🧰 &nbsp;What you need</div>
     <ul class="check">
       <li>SPSS (or Jamovi) installed on your computer.</li>
-      <li>The dataset for this activity: open it from this Canvas module.</li>
       <li>Vieira Ch. 4 (SPSS 29 Data Management Basics) as your step-by-step reference.</li>
       <li>The levels of measurement table from Module 1, page 4.</li>
     </ul>
   </div>
 
   <div class="section-card">
-    <div class="sec-eyebrow">🪜 &nbsp;Steps</div>
-    <div class="task" style="margin-top:0;">
-      <ol class="steps">
-        <li>Open SPSS and start a new data file (<strong>File → New → Data</strong>). Click the <strong>Variable View</strong> tab at the bottom.</li>
-        <li>For each variable in the dataset, fill in one row:
-          <ul style="margin:.3rem 0 0 1.1rem;">
-            <li><strong>Name:</strong> a short name with no spaces (for example, <em>days_absent</em>).</li>
-            <li><strong>Type:</strong> Numeric for numbers and coded categories; String only for text you will not analyze.</li>
-            <li><strong>Label:</strong> a full, readable description (for example, <em>Days absent this school year</em>).</li>
-            <li><strong>Values:</strong> for categories, give each code a label (for example, 1 = Yes, 0 = No).</li>
-            <li><strong>Measure:</strong> Nominal, Ordinal, or Scale. Interval and ratio variables are both <em>Scale</em>.</li>
-          </ul></li>
-        <li>Click the <strong>Data View</strong> tab and enter the data: one row per case (person or school), one column per variable.</li>
-        <li>Check your work: turn on <strong>View → Value Labels</strong> and make sure the category names appear correctly.</li>
-        <li>Save the file as <strong>LastName_Module1.sav</strong>.</li>
-      </ol>
-    </div>
-    <div class="highlight-bar"><strong>Using Jamovi?</strong> Define each variable by double-clicking its column header (name, data type, measure type, and levels), enter the data, and save as <strong>LastName_Module1.omv</strong>.</div>
+    <div class="sec-eyebrow">📋 &nbsp;The data sheet</div>
+    <p class="sec-body">An assistant principal collected this information on 12 ninth graders. <em>Belonging</em> is the answer to the survey item "I feel I belong at this school" (1 = Strongly disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly agree).</p>
+    <div style="overflow-x:auto;"><table class="tbl data"><thead><tr><th>Student ID</th><th>Gender</th><th>Advisory teacher</th><th>Days absent</th><th>GPA</th><th>Belonging</th></tr></thead><tbody><tr><td>1</td><td>Female</td><td>Yes</td><td>3</td><td>3.4</td><td>4</td></tr><tr><td>2</td><td>Male</td><td>No</td><td>14</td><td>2.1</td><td>2</td></tr><tr><td>3</td><td>Female</td><td>No</td><td>9</td><td>2.8</td><td>3</td></tr><tr><td>4</td><td>Male</td><td>Yes</td><td>5</td><td>3.0</td><td>4</td></tr><tr><td>5</td><td>Female</td><td>Yes</td><td>2</td><td>3.7</td><td>5</td></tr><tr><td>6</td><td>Male</td><td>No</td><td>18</td><td>1.9</td><td>2</td></tr><tr><td>7</td><td>Female</td><td>No</td><td>11</td><td>2.5</td><td>3</td></tr><tr><td>8</td><td>Male</td><td>Yes</td><td>6</td><td>3.2</td><td>4</td></tr><tr><td>9</td><td>Female</td><td>Yes</td><td>4</td><td>3.5</td><td>5</td></tr><tr><td>10</td><td>Male</td><td>No</td><td>16</td><td>2.2</td><td>1</td></tr><tr><td>11</td><td>Female</td><td>Yes</td><td>7</td><td>2.9</td><td>3</td></tr><tr><td>12</td><td>Male</td><td>No</td><td>12</td><td>2.4</td><td>2</td></tr></tbody></table></div>
   </div>
 
   <div class="section-card">
-    <div class="sec-eyebrow">📤 &nbsp;What to submit</div>
+    <div class="sec-eyebrow">🪜 &nbsp;Part A · Define the variables (Variable View)</div>
+    <div class="task" style="margin-top:0;">
+      <ol class="steps">
+        <li>Open SPSS and start a new data file (<strong>File → New → Data</strong>). Click the <strong>Variable View</strong> tab at the bottom.</li>
+        <li>Make one row for each of the six variables. Fill in:
+          <ul style="margin:.3rem 0 0 1.1rem;">
+            <li><strong>Name:</strong> short, no spaces (for example, <em>days_absent</em>).</li>
+            <li><strong>Type:</strong> Numeric. Categories are entered as number codes.</li>
+            <li><strong>Label:</strong> a readable description (for example, <em>Days absent this semester</em>).</li>
+            <li><strong>Values:</strong> label each code. Use 1 = Female, 2 = Male; 0 = No, 1 = Yes; and 1–5 for Belonging, as listed above.</li>
+            <li><strong>Measure:</strong> Nominal, Ordinal, or Scale. Interval and ratio are both <em>Scale</em>.</li>
+          </ul></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="sec-eyebrow">⌨️ &nbsp;Part B · Enter the data (Data View)</div>
+    <div class="task" style="margin-top:0;">
+      <ol class="steps">
+        <li>Click the <strong>Data View</strong> tab. Enter one row per student, typing the number codes (for example, type 1 for Female).</li>
+        <li>Turn on <strong>View → Value Labels</strong>. The codes should now show as words. If one doesn't, go back to its Values cell.</li>
+        <li>Save the file as <strong>LastName_Lab1.sav</strong>.</li>
+      </ol>
+    </div>
+    <div class="highlight-bar"><strong>Using Jamovi?</strong> Double-click a column header to set its name, data type, measure type, and levels. Enter the data and save as <strong>LastName_Lab1.omv</strong>. For Part C, use <strong>Exploration → Descriptives</strong> with "Frequency tables" checked.</div>
+  </div>
+
+  <div class="section-card">
+    <div class="sec-eyebrow">🔎 &nbsp;Part C · Check your output</div>
+    <p class="sec-body">Run <strong>Analyze → Descriptive Statistics → Frequencies</strong> and move <em>Advisory teacher</em> and <em>Belonging</em> into the Variable(s) box. Click OK. Then answer the questions below. They are not graded. If an answer surprises you, fix your file before you submit.</p>
+    <div id="lab"></div>
+  </div>
+
+  <div class="section-card">
+    <div class="sec-eyebrow">📤 &nbsp;What to submit (one submission)</div>
     <ul class="check">
       <li>Your saved data file (.sav, or .omv for Jamovi).</li>
-      <li>A screenshot of your Variable View.</li>
+      <li>One screenshot of your Variable View and one of your Frequencies output.</li>
       <li>Two or three sentences: which variable was hardest to set up, and why did you choose its measure?</li>
     </ul>
   </div>
 
   <div class="section-card">
-    <div class="sec-eyebrow">✅ &nbsp;Rubric</div>
-    <table class="tbl rubric"><thead><tr><th>Criterion</th><th>Full credit looks like</th><th>Points</th></tr></thead>
-<tbody><tr><td>Variable definitions</td><td>Every variable has a clear name, the right type, and a readable label.</td><td>3</td></tr><tr><td>Value labels</td><td>Every categorical variable has its codes labeled.</td><td>2</td></tr><tr><td>Measure</td><td>Every variable has the correct measure (Nominal, Ordinal, or Scale).</td><td>2</td></tr><tr><td>Data entry</td><td>All cases are entered accurately, one row per case.</td><td>2</td></tr><tr><td>Reflection</td><td>Explains the hardest variable and the choice of measure.</td><td>1</td></tr><tr class="total"><td>Total</td><td></td><td>10</td></tr></tbody></table>
+    <div class="sec-eyebrow">✅ &nbsp;How this is graded</div>
+    <p class="sec-body">Weekly tasks are graded <strong>complete or incomplete</strong>. You get full credit when your work has every part listed below and shows honest effort. It does not have to be perfect. You will get short feedback from Dr. Yoon.</p>
+    <ul class="check">
+      <li>All six variables are defined, with value labels for the coded ones.</li>
+      <li>Each variable has a reasonable measure (Nominal, Ordinal, or Scale).</li>
+      <li>All 12 students are entered, and your Frequencies output matches Part C.</li>
+      <li>Your two or three sentences of reflection are included.</li></ul>
+    <div class="highlight-bar"><strong>Your one pass.</strong> Once during the course, you may skip one weekly task with no penalty. Just tell Dr. Yoon you are using your pass. (Major assignments cannot be skipped.)</div>
+  </div>
+
+  <div class="section-card">
+    <div class="sec-eyebrow">🔁 &nbsp;Try it again (optional)</div>
+    <p class="sec-body">Want more practice? Build this second file the same way. It is not submitted. Answer key: Frequencies for <em>School level</em> shows Elementary 3, Middle 3, High 2.</p>
+    <p class="sec-body">A district surveyed 8 teachers about professional development (PD). <em>Confidence</em> is "I feel confident using data in my teaching" (1 = Not at all, 2 = A little, 3 = Fairly, 4 = Very).</p>
+    <div style="overflow-x:auto;"><table class="tbl data"><thead><tr><th>Teacher ID</th><th>School level</th><th>Years teaching</th><th>PD hours this year</th><th>Confidence</th></tr></thead><tbody><tr><td>101</td><td>Elementary</td><td>4</td><td>12</td><td>3</td></tr><tr><td>102</td><td>Middle</td><td>15</td><td>20</td><td>4</td></tr><tr><td>103</td><td>High</td><td>9</td><td>6</td><td>2</td></tr><tr><td>104</td><td>Elementary</td><td>22</td><td>30</td><td>4</td></tr><tr><td>105</td><td>Middle</td><td>2</td><td>8</td><td>1</td></tr><tr><td>106</td><td>Elementary</td><td>7</td><td>16</td><td>3</td></tr><tr><td>107</td><td>High</td><td>11</td><td>10</td><td>2</td></tr><tr><td>108</td><td>Middle</td><td>5</td><td>14</td><td>3</td></tr></tbody></table></div>
+  </div>
+
+  <div class="section-card">
+    <div class="sec-eyebrow">🤖 &nbsp;Using AI</div>
+    <p class="sec-body">AI is never required. It can help you understand an SPSS menu or an error message. The file, screenshots, and reflection must be your own work.</p>
   </div>
 
 </div>
+<script src="check.js"></script>
+<script>
+selfCheck('lab', [
+  { q: 'How many rows of data are in your Data View?', opts: ['6', '12', '72'], a: 1,
+    why: 'One row per student. 12 students means 12 rows. The 6 variables are the columns.' },
+  { q: 'In the Frequencies table for Advisory teacher, how many students had an advisory teacher?', opts: ['5 (41.7%)', '6 (50.0%)', '7 (58.3%)'], a: 1,
+    why: 'Students 1, 4, 5, 8, 9, and 11 had an advisory teacher: 6 of 12, or 50%. If you got something else, check your codes for that column.' },
+  { q: 'In the Frequencies table for Belonging, how many students chose 2 (Disagree)?', opts: ['2', '3', '4'], a: 1,
+    why: 'Students 2, 6, and 12 chose Disagree. If your table shows numbers instead of words, add value labels in Variable View.' },
+  { q: 'Which Measure fits Belonging (1 = Strongly disagree to 5 = Strongly agree)?', opts: ['Nominal', 'Ordinal', 'Scale'], a: 1,
+    why: 'The answers have an order, but the distance between them is not known to be equal, so Ordinal. (Some researchers treat Likert items as Scale. Be ready to explain your choice.)' },
+  { q: 'Which Measure fits Student ID?', opts: ['Nominal', 'Ordinal', 'Scale'], a: 0,
+    why: 'An ID number is just a name tag. Averaging it means nothing, so Nominal.' },
+  { q: 'With Value Labels on, a Gender cell shows "Female." What is actually stored in that cell?', opts: ['The word Female', 'The number 1', 'Nothing'], a: 1,
+    why: 'SPSS stores the code (1) and shows the label. That is why codes must be labeled in Variable View.' },
+]);
+</script>
 </body>
 </html>
