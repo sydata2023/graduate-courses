@@ -121,3 +121,4 @@
       .videos-grid { grid-template-columns: 1fr; }
       .mod-header-top { flex-wrap: wrap; }
     }
+.highlight-bar { background: #FFFDE7; border-left: 3px solid #F9A825; border-radius: 6px; padding: 10px 14px; font-size: 12.5px; color: #5a4200; line-height: 1.6; margin-top: 0.75rem; }
